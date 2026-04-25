@@ -124,7 +124,7 @@ function startMorphingTitle() {
             typewriterElement.classList.add('morph-in');
             phraseIndex = nextIndex;
         }, 180);
-    }, 3600);
+    }, 5000);
 }
 
 function initProfileRotator() {

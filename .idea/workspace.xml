@@ -10,14 +10,17 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d85d0c42-b13c-4845-a49a-e610977b8f24" name="Changes" comment="" />
+    <list default="true" id="d85d0c42-b13c-4845-a49a-e610977b8f24" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/styles.css" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="38" />
+    <option name="cachedIndexableFilesCount" value="67" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -79,6 +82,8 @@
       <updated>1777049384282</updated>
       <workItem from="1777049388283" duration="24312000" />
       <workItem from="1777081123223" duration="18242000" />
+      <workItem from="1777144737110" duration="984000" />
+      <workItem from="1777146122633" duration="299000" />
     </task>
     <task id="LOCAL-00001" summary="Init live">
       <option name="closed" value="true" />
@@ -104,7 +109,15 @@
       <option name="project" value="LOCAL" />
       <updated>1777144375315</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="updated project roles">
+      <option name="closed" value="true" />
+      <created>1777145613085</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1777145613085</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -128,7 +141,8 @@
     <MESSAGE value="Init live" />
     <MESSAGE value="added projects and changed landing page design" />
     <MESSAGE value="added more project details and updated media" />
-    <option name="LAST_COMMIT_MESSAGE" value="added more project details and updated media" />
+    <MESSAGE value="updated project roles" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated project roles" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

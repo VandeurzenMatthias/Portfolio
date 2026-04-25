@@ -1675,14 +1675,28 @@ footer {
     .hero-title { 
         font-size: clamp(1.38rem, 6.8vw, 1.9rem);
         letter-spacing: -0.03em;
-        margin-bottom: 0.1rem;
+        margin-bottom: 0.55rem;
         line-height: 1.02;
-        max-width: 100%;
+        max-width: min(100%, 14ch);
+        margin-left: auto;
+        margin-right: auto;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+    }
+    .hero-title-tail {
+        display: block;
+        white-space: normal;
     }
     .hero-subtitle {
         font-size: clamp(1.25rem, 7.2vw, 1.8rem);
         line-height: 1.2;
         text-align: center;
+        margin-top: 0.45rem;
     }
     .about-text p { font-size: 1rem; }
     .landing-panel { border-radius: 0; }
