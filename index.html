@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matthias Vandeurzen</title>
+    <link rel="icon" type="image/png" href="assets/profile-main.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+    <div class="container header-flex">
+        <a href="#" class="logo">Matthias Vandeurzen</a>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#interests">Interests</a></li>
+                <li><a href="#contact" class="nav-contact-btn">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-toggle-wrapper">
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <div class="container hero-container">
+        <div class="about-flex">
+            <div class="about-image">
+                <img src="assets/profile-main.png" alt="Matthias Vandeurzen Headshot">
+                <div class="image-overlay"></div>
+            </div>
+            <div class="about-text">
+                <h1 class="hero-title">Matthias Vandeurzen</h1>
+                <p class="hero-subtitle"><span id="typewriter">Lead 3D Artist & Art Director</span></p>
+                <p>I am a <strong>3D Artist at heart</strong> with a Master's in Game Design and a focus on the full asset pipeline. In leadership roles, I specialize in managing creative teams and acting as the technical bridge between art and code to deliver polished experiences on challenging hardware.</p>
+                <p>With a proven track record of shipping titles across <strong>Nintendo Switch, PS VR2, and Meta Quest</strong>, I combine artistic craftsmanship, from hand-painted environments to stylized PBR, with the technical grit needed to optimize pipelines and lead projects through to a successful launch.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">7+</span>
+                        <span class="stat-label">Years Exp</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">9</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Platforms</span>
+                    </div>
+                </div>
+                <div class="hero-actions mt-30">
+                    <a href="#projects" class="btn">View My Work</a>
+                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="container">
+        <h2>Projects</h2>
+        <h3 class="project-category-title commercial-title">Commercial Projects</h3>
+        <div class="commercial-carousel-wrap" aria-label="Commercial projects carousel">
+            <button class="slider-arrow slider-arrow-prev" type="button" aria-label="Previous project">&#10094;</button>
+            <div class="commercial-carousel" tabindex="0">
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Big Shots Trailer" data-video-src="https://www.youtube.com/watch?v=r3xeU9lEG1Q">
+                        <div class="project-image">
+                            <img src="assets/big-shots.png" alt="Big Shots">
+                        </div>
+                        <div class="project-content">
+                            <h3>Big Shots</h3>
+                            <span class="project-role">Art Director, Lead Artist & Technical QA Lead</span>
+                            <p>Owned visual direction and production quality across style definition, asset execution, and cross-discipline alignment for launch-ready delivery.</p>
+                            <div class="project-platforms">
+                                <a class="platform-pill" href="https://www.meta.com/en-gb/experiences/big-shots/6621849171203339/" target="_blank" rel="noopener noreferrer">Meta Quest</a>
+                                <a class="platform-pill" href="https://store.playstation.com/nl-be/concept/10009439/" target="_blank" rel="noopener noreferrer">PlayStation VR2</a>
+                                <a class="platform-pill" href="https://store.steampowered.com/agecheck/app/2666530/" target="_blank" rel="noopener noreferrer">SteamVR</a>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=big-shots">More info</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Text Express Trailer" data-video-src="https://www.youtube.com/shorts/PGb3d0wveOU">
+                        <div class="project-image">
+                            <img src="assets/text-express.png" alt="Text Express">
+                        </div>
+                        <div class="project-content">
+                            <h3>Text Express</h3>
+                            <span class="project-role">3D Handpaint Artist</span>
+                            <p>Delivered hand-painted visual content and production assets for a commercial word-adventure title with a strong stylized identity.</p>
+                            <div class="project-platforms">
+                                <a class="platform-pill" href="https://apps.apple.com/us/app/text-express-word-adventure/id1507173665" target="_blank" rel="noopener noreferrer">Apple App Store</a>
+                                <a class="platform-pill" href="https://play.google.com/store/apps/details?id=com.gamehouse.tx&hl=en" target="_blank" rel="noopener noreferrer">Google Play</a>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=text-express">More info</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Color-A-Cube Trailer" data-video-src="https://www.youtube.com/watch?v=4Y5qaECeaG0">
+                        <div class="project-image">
+                            <img src="assets/color-a-cube.png" alt="Color-A-Cube">
+                        </div>
+                        <div class="project-content">
+                            <h3>Color-A-Cube</h3>
+                            <span class="project-role">Store & Live-Ops Manager | VFX Artist</span>
+                            <p>Managed storefront operations and live content cadence while coordinating release logistics and platform presence.</p>
+                            <div class="project-platforms">
+                                <a class="platform-pill" href="https://store.steampowered.com/app/3366710/ColorACube/" target="_blank" rel="noopener noreferrer">Steam</a>
+                                <a class="platform-pill" href="https://www.meta.com/en-gb/experiences/color-a-cube/8774301352666408/" target="_blank" rel="noopener noreferrer">Meta</a>
+                                <a class="platform-pill" href="https://store-global.picoxr.com/global/detail/1/7573704775435485237" target="_blank" rel="noopener noreferrer">Pico</a>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=color-a-cube">More info</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Trailer Trashers Trailer" data-video-src="https://www.youtube.com/watch?v=AL5NkUPIupI">
+                        <div class="project-image">
+                            <img src="assets/trailer-trashers.png" alt="Trailer Trashers">
+                        </div>
+                        <div class="project-content">
+                            <h3>Trailer Trashers</h3>
+                            <span class="project-role">3D Artist, Level Designer, Press Outreach, Store Management</span>
+                            <p>Delivered props and world assets aligned to gameplay needs while balancing production speed and technical constraints for runtime performance.</p>
+                            <div class="project-platforms">
+                                <a class="platform-pill" href="https://www.nintendo.com/us/store/products/trailer-trashers-switch/" target="_blank" rel="noopener noreferrer">Nintendo Switch</a>
+                                <a class="platform-pill" href="https://store.steampowered.com/agecheck/app/1248140/" target="_blank" rel="noopener noreferrer">Steam</a>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=trailer-trashers">More info</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Rover Wars Trailer" data-video-src="https://www.youtube.com/watch?v=YoMzeZo35aU">
+                        <div class="project-image">
+                            <img src="assets/rover-wars.png" alt="Rover Wars">
+                        </div>
+                        <div class="project-content">
+                            <h3>Rover Wars</h3>
+                            <span class="project-role">Level Designer & Environment Artist</span>
+                            <p>Designed and tuned gameplay spaces with a focus on combat readability, flow, and cross-platform playability.</p>
+                            <div class="project-platforms">
+                                <a class="platform-pill" href="https://store.steampowered.com/app/1259130/Rover_Wars/" target="_blank" rel="noopener noreferrer">Steam</a>
+                                <a class="platform-pill" href="https://www.nintendo.com/nl-be/Games/Nintendo-Switch-download-software/Rover-Wars-1753702.html" target="_blank" rel="noopener noreferrer">Nintendo Switch</a>
+                                <a class="platform-pill" href="https://www.xbox.com/nl-BE/games/store/rover-wars-battle-for-mars/9NCNPHD5C555" target="_blank" rel="noopener noreferrer">Xbox</a>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=rover-wars">More info</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Dungeon Alchemist Trailer" data-video-src="https://www.youtube.com/watch?v=zCYPvsaHbHg">
+                        <div class="project-image">
+                            <img src="assets/dungeon-alchemist.png" alt="Dungeon Alchemist">
+                        </div>
+                        <div class="project-content">
+                            <h3>Dungeon Alchemist</h3>
+                            <span class="project-role">3D Asset Artist</span>
+                            <p>Created high-utility modular assets with consistent style standards and clean implementation for content-heavy production workflows.</p>
+                            <div class="project-platforms">
+                                <a class="platform-pill" href="https://store.steampowered.com/app/1588530/Dungeon_Alchemist/" target="_blank" rel="noopener noreferrer">Steam</a>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=dungeon-alchemist">More info</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <button class="slider-arrow slider-arrow-next" type="button" aria-label="Next project">&#10095;</button>
+        </div>
+
+        <h3 class="project-category-title">B2B Projects</h3>
+        <div class="commercial-carousel-wrap" aria-label="B2B projects carousel">
+            <button class="slider-arrow slider-arrow-prev" type="button" aria-label="Previous project">&#10094;</button>
+            <div class="commercial-carousel" tabindex="0">
+                <article class="commercial-slide">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/silmaco.png" alt="Silmaco">
+                        </div>
+                        <div class="project-content">
+                            <h3>Silmaco</h3>
+                            <span class="project-role">Sole Artist, Digital Twin Architect, Reality Capture Specialist</span>
+                            <p>Built and polished industrial training visuals focused on procedural step clarity, accurate interaction feedback, and practical on-site transfer.</p>
+                            <div class="project-platforms">
+                                <span class="platform-pill is-disabled">Industrial XR (Private)</span>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=silmaco">More info</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Tectum Trailer" data-video-src="https://altereyes.com/wp-content/uploads/2025/05/Tectum-1_Optimized_720.mp4">
+                        <div class="project-image">
+                            <img src="assets/tectum.png" alt="Tectum">
+                        </div>
+                        <div class="project-content">
+                            <h3>Tectum</h3>
+                            <span class="project-role">Sole Artist, UX Designer</span>
+                            <p>Roof safety training project delivered from A-Z visual development. Built a clear, accessible style to make PPE checks and roof access intuitive, and translated technical safety modules into an interactive 3D scenario supporting long-term knowledge retention.</p>
+                            <div class="project-platforms">
+                                <span class="platform-pill is-disabled">Client Deployment (Private)</span>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=tectum">More info</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Comfort Energy Trailer" data-video-src="https://altereyes.com/wp-content/uploads/2022/04/comfortEnergy_powerpoint.mp4">
+                        <div class="project-image">
+                            <img src="assets/comfort-energy.png" alt="Comfort Energy">
+                        </div>
+                        <div class="project-content">
+                            <h3>Comfort Energy</h3>
+                            <span class="project-role">Sole Artist, UX Designer, Digital Twin Architect</span>
+                            <p>Fuel delivery training project with a 1:1 realistic target. Conducted field research including a full day on the job, owned all visuals (fuel trucks and environment assets), and pushed a full PBR workflow on Quest 2 for high-fidelity, risk-free training.</p>
+                            <div class="project-platforms">
+                                <span class="platform-pill is-disabled">Enterprise XR (Private)</span>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=comfort-energy">More info</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Sort-A-Smurf Trailer" data-video-src="https://scontent-bru2-1.oculuscdn.com/v/t64.7195-25/499293144_747047434602004_7421459418471658568_n.mp4?_nc_cat=106&amp;ccb=1-7&amp;_nc_sid=b20b63&amp;_nc_ohc=L5wp2gGnUc0Q7kNvwFsUXKZ&amp;_nc_oc=Adq8zDoM_3TJqEu0ca_ifmcuxKey7_jNk_nTrBSYzSffCfRIDiv1n1RYmd2PQs6iPTg&amp;_nc_zt=28&amp;_nc_ht=scontent-bru2-1.oculuscdn.com&amp;_nc_gid=tAJdjf5c1fc5nrG-PBYdHw&amp;oh=00_Af1BxFhVc_4PZMXSKf6kuSVjsDYolDPx3jKm7pQzGyzVmg&amp;oe=69F1DBFC">
+                        <div class="project-image">
+                            <img src="assets/sort-a-smurf.png" alt="Sort-A-Smurf">
+                        </div>
+                        <div class="project-content">
+                            <h3>Sort-A-Smurf</h3>
+                            <span class="project-role">3D Environment & VFX Artist, Animator</span>
+                            <p>Built stylized environment content from blockout to final polish for an educational XR experience, focusing on clarity and playful readability.</p>
+                            <div class="project-platforms">
+                                <a class="platform-pill" href="https://www.meta.com/en-gb/experiences/sort-a-smurf/30223714737244493/" target="_blank" rel="noopener noreferrer">VR</a>
+                                <a class="platform-pill" href="https://xrawards.aixr.org/winners-and-finalists-2025/" target="_blank" rel="noopener noreferrer">Award Winning</a>
+                            </div>
+                            <a class="project-more-info" href="project-detail.html?project=sort-a-smurf">More info</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <button class="slider-arrow slider-arrow-next" type="button" aria-label="Next project">&#10095;</button>
+        </div>
+    </div>
+</section>
+
+<div class="video-overlay" id="video-overlay" aria-hidden="true">
+    <div class="video-overlay-backdrop" data-close-video></div>
+    <div class="video-overlay-panel" role="dialog" aria-modal="true" aria-label="Project video">
+        <button class="video-overlay-close" id="video-overlay-close" type="button" aria-label="Close video">&times;</button>
+        <video id="video-overlay-player" controls playsinline preload="metadata"></video>
+        <iframe
+            id="video-overlay-iframe"
+            title="Project trailer"
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+    </div>
+</div>
+
+<section id="skills">
+    <div class="container">
+        <h2>Skills & Expertise</h2>
+
+        <div class="skills-intro">
+            <p>For the past seven years, I’ve operated at the intersection of creative ambition and technical reality. My career has been defined by wearing whatever hat the project demands, from solo generalist crafting entire worlds from scratch to Art Director leading teams through high-stakes multi-platform launches. I’m driven by the challenge of pushing visual boundaries on restricted hardware, ensuring that whether it’s a stylized indie gem or a high-fidelity industrial digital twin, the final experience is seamless, performant, and visually striking.</p>
+        </div>
+
+        <div class="skills-container">
+            <div class="skill-category skill-creative">
+                <h3>The Creative Engine</h3>
+                <ul class="skill-preview">
+                    <li>The Creative Engine</li>
+                    <li>Stylistic Versatility</li>
+                    <li>Sensory VFX & UX</li>
+                    <li>World Building</li>
+                </ul>
+                <button class="skill-toggle" type="button" aria-expanded="false">Read more</button>
+                <div class="skill-expanded">
+                    <ul class="skill-expanded-list">
+                        <li>Full-Spectrum 3D Pipeline: Mastery of the complete lifecycle in Blender, from initial concept and high-poly sculpting to engine-ready rigs and animation.</li>
+                        <li>Stylistic Versatility: Proven ability to pivot between 100% hand-painted illustrative worlds and gritty, high-fidelity PBR realism for industrial simulations.</li>
+                        <li>Sensory VFX & UX: Designing custom shaders and particle systems in Unity that don't just look good, but enhance the tactile "feel" of every interaction.</li>
+                        <li>World Building: Taking environments from a whitebox layout to a final, polished atmosphere that serves both gameplay and narrative.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>The Technical Architect</h3>
+                <ul class="skill-preview">
+                    <li>Performance Specialist</li>
+                    <li>Optimization Expert</li>
+                    <li>The Engine Bridge</li>
+                    <li>Platform Readiness</li>
+                </ul>
+                <button class="skill-toggle" type="button" aria-expanded="false">Read more</button>
+                <div class="skill-expanded">
+                    <ul class="skill-expanded-list">
+                        <li>Performance Specialist for Visuals: A track record of pushing the visual limits of the Nintendo Switch, Meta Quest 2/3, and PS VR2 without sacrificing framerate.</li>
+                        <li>Visual optimisation Expert: Implementing clever, low-memory pipelines like UV-packing and vertex-color workflows, to deliver high detail on mobile chipsets.</li>
+                        <li>The Engine Bridge: Serving as the essential link between art and code, handling technical implementation, custom logic triggers, and shader development.</li>
+                        <li>Platform Readiness: Navigating the technical minefields of console certification (like Nintendo Lotcheck) to ensure a project is "hardware-ready" for launch.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>The Production Lead</h3>
+                <ul class="skill-preview">
+                    <li>Art Direction & Mentorship</li>
+                    <li>IP & Brand Management</li>
+                    <li>Technical QA Leadership</li>
+                    <li>Storefront & Live-Ops</li>
+                </ul>
+                <button class="skill-toggle" type="button" aria-expanded="false">Read more</button>
+                <div class="skill-expanded">
+                    <ul class="skill-expanded-list">
+                        <li>Art Direction & Mentorship: Defining the visual "North Star" for projects and guiding creative teams to maintain stylistic cohesion through every milestone.</li>
+                        <li>IP & Brand Management: Trusted experience working with global icons like The Smurfs, ensuring brand standards are met and approved by external stakeholders.</li>
+                        <li>Technical QA Leadership: Spearheading the final push for simultaneous multi-platform releases, ensuring stability and polish across all devices.</li>
+                        <li>Storefront & Live-Ops: Managing the business side of the finish line, from Meta and Steam backends to coordinating monthly DLC cycles and store optimization.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="education">
+    <div class="container">
+        <h2>Education & Background</h2>
+        <div class="education-card">
+            <div class="edu-header">
+                <div>
+                    <h3 class="edu-school">Master's in Game Design</h3>
+                    <p class="edu-degree">3D Art-focused background with full asset pipeline specialization</p>
+                </div>
+                <span class="edu-date">Professional Practice</span>
+            </div>
+            <div class="edu-details">
+                <h3>Profile Summary</h3>
+                <p>Lead 3D Artist and Art Director with cross-platform shipping experience in commercial VR, industrial XR training, and game production support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="interests">
+    <div class="container">
+        <h2>The Man Behind the Mesh</h2>
+        <div class="interests-grid">
+            <div class="interest-card">
+                <img class="interest-image" src="assets/sporty-competitiveness.png" alt="Sporty Competitiveness">
+                <h3>Sporty Competitiveness</h3>
+                <p>I’ve always thrived in the energy of team sports. I grew up on the volleyball court, but these days, you’ll find me on the ice playing competitive ice hockey. It’s the perfect high-intensity antidote to a seated 3D workflow, nothing clears the mind like the physical engagement of a fast-paced game and a great team dynamic. I also enjoy the occasional invitation to other sports like tennis, paddel, squash, bowling, ...</p>
+            </div>
+            <div class="interest-card">
+                <img class="interest-image" src="assets/gamepass.png" alt="First-Person Relaxation">
+                <h3>First-Person Relaxation</h3>
+                <p>I’m a lifelong gamer who still holds a torch for my childhood favorites. While I spend a lot of my downtime in shooter games, I’m the first to admit I’m not exactly "pro-tier." For me, it’s not about the leaderboard; it’s about the satisfying mechanics and the chance to wind down by appreciating the very systems I enjoy building.</p>
+            </div>
+            <div class="interest-card">
+                <img class="interest-image interest-image-top" src="assets/mini-painting.png" alt="The Analog Nerd">
+                <h3>The Analog Nerd</h3>
+                <p>I’m a serial hobbyist with a rotating collection of nerdy pursuits. My latest obsession is painting miniatures alongside my partner, a way to bring my 3D artist eye into the physical world, one tiny brushstroke at a time. You can see our latest progress over at <a href="https://www.instagram.com/pigmentsandpennies/" target="_blank" rel="noopener noreferrer">@pigmentsandpennies</a>.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2>Get In Touch</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <a href="mailto:Matthias.vdzn@gmail.com">Matthias.vdzn@gmail.com</a>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                        <a href="https://www.linkedin.com/in/matthias-vandeurzen-a3bb63160/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+                    </div>
+                </div>
+            </div>
+            <form id="contact-form" action="mailto:matthias.vdzn@gmail.com" method="POST" enctype="text/plain">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="_replyto" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+                <div id="form-status" class="form-status"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Matthias Vandeurzen. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
+
+
+
+
+
+

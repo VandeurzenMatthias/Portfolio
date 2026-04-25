@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <link rel="icon" type="image/png" href="assets/profile-main.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+        .detail-back {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 3000;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(252, 170, 214, 0.62);
+            background: rgba(9, 24, 30, 0.88);
+            color: #ffe9f7;
+            text-decoration: none;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+        }
+        .detail-back:hover { background: rgba(252, 170, 214, 0.2); }
+
+        main.project-detail-page { padding: 110px 0 80px; }
+
+        .detail-hero {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 26px;
+        }
+        .detail-hero-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            background: #0a1519;
+        }
+        .detail-title {
+            font-size: clamp(2rem, 4.6vw, 3rem);
+            margin-bottom: 0.65rem;
+        }
+        .detail-summary {
+            color: var(--text-muted);
+            font-size: 1.03rem;
+            margin: 0;
+        }
+
+        .detail-section {
+            margin-top: 18px;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: rgba(12, 31, 37, 0.56);
+        }
+        .detail-section h2 {
+            text-align: left;
+            font-size: 1.2rem;
+            margin: 0 0 0.85rem;
+        }
+        .detail-section h2::after { content: none; }
+        .detail-text {
+            color: var(--text-muted);
+            margin: 0 0 0.9rem;
+        }
+        .detail-list {
+            margin: 0;
+            padding-left: 1.1rem;
+            list-style: disc;
+        }
+        .detail-list li {
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+        .detail-list li:last-child { margin-bottom: 0; }
+        .detail-list li::marker { color: var(--secondary-color); }
+        .detail-platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .detail-trailer {
+            width: 100%;
+            border-radius: 10px;
+            background: #05080a;
+            border: 0;
+            aspect-ratio: 16 / 9;
+            display: block;
+        }
+        .detail-section .commercial-carousel-wrap {
+            margin: 0;
+            width: 100%;
+        }
+        .detail-section .commercial-carousel {
+            height: clamp(280px, 48vh, 520px);
+        }
+        .detail-section .commercial-slide {
+            width: min(860px, 78vw);
+        }
+        .detail-section .project-card {
+            border-radius: 12px;
+        }
+        .detail-shot-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+        .detail-trailer-note {
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        @media (max-width: 920px) {
+            .detail-hero { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .detail-back {
+                top: 10px;
+                left: 10px;
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            main.project-detail-page { padding-top: 72px; }
+            .detail-section .commercial-carousel {
+                height: clamp(240px, 40vh, 420px);
+            }
+            .detail-section .commercial-slide {
+                width: min(760px, 82vw);
+            }
+        }
+    </style>
+</head>
+<body>
+<a class="detail-back" href="./index.html#projects">← Back to main page</a>
+
+<main class="project-detail-page">
+    <div class="container">
+        <section class="detail-hero">
+            <img id="pd-hero-image" class="detail-hero-image" alt="Project screenshot">
+            <div>
+                <h1 id="pd-title" class="detail-title">Project</h1>
+                <p id="pd-summary" class="detail-summary"></p>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2>My roles</h2>
+            <p id="pd-roles-blurb" class="detail-text"></p>
+            <ul id="pd-roles" class="detail-list"></ul>
+        </section>
+
+        <section class="detail-section">
+            <h2>The software used in the project section</h2>
+            <ul id="pd-software" class="detail-list"></ul>
+        </section>
+
+        <section class="detail-section">
+            <h2>The platforms and links to the platforms</h2>
+            <div id="pd-platforms" class="detail-platforms"></div>
+        </section>
+
+        <section class="detail-section">
+            <h2>Video's & Screenshots</h2>
+            <div class="commercial-carousel-wrap" id="pd-media-wrap">
+                <button class="slider-arrow slider-arrow-prev" type="button" aria-label="Previous media">&#10094;</button>
+                <div class="commercial-carousel" id="pd-media-carousel" tabindex="0"></div>
+                <button class="slider-arrow slider-arrow-next" type="button" aria-label="Next media">&#10095;</button>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+const PROJECTS = {
+    "big-shots": {
+        title: "Big Shots",
+        summary: "VR action title where I led visual direction and final production quality across multiple platforms.",
+        rolesBlurb: "I owned both creative direction and technical delivery standards for this project.",
+        roles: ["Art Director", "Lead Artist", "Technical QA Lead"],
+        software: ["Blender", "Unity", "Shader Graph", "Adobe Photoshop"],
+        platforms: [["Meta Quest", "https://www.meta.com/en-gb/experiences/big-shots/6621849171203339/"], ["PlayStation VR2", "https://store.playstation.com/nl-be/concept/10009439/"], ["SteamVR", "https://store.steampowered.com/agecheck/app/2666530/"]],
+        trailer: "https://www.youtube.com/watch?v=r3xeU9lEG1Q",
+        screenshots: [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666530/ss_e0c61e0e634952a57d547bd9ce7cf6bfccc8fb72.1920x1080.jpg?t=1740659713",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666530/ss_28072877fcbca4b383f86c17cdfba52f30236a35.1920x1080.jpg?t=1740659713",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666530/ss_4593a7f735fbaec9fd9b08a14be17ad9e23643e9.1920x1080.jpg?t=1740659713",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666530/ss_f6e8e68664b02a832159abcac749c9fb7cf73cd2.1920x1080.jpg?t=1740659713",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666530/ss_39b941742899e99f74e793a26b8652d9436beca5.1920x1080.jpg?t=1740659713"
+        ]
+    },
+    "text-express": {
+        title: "Text Express",
+        summary: "Stylized word-adventure production where I delivered handpainted visual assets and world content.",
+        rolesBlurb: "My contribution focused on visual style execution and asset quality.",
+        roles: ["3D Handpaint Artist"],
+        software: ["Blender", "Unity", "Adobe Photoshop"],
+        platforms: [["Apple App Store", "https://apps.apple.com/us/app/text-express-word-adventure/id1507173665"], ["Google Play", "https://play.google.com/store/apps/details?id=com.gamehouse.tx&hl=en"]],
+        trailer: "https://www.youtube.com/shorts/PGb3d0wveOU",
+        screenshots: ["assets/text-express.png"]
+    },
+    "color-a-cube": {
+        title: "Color-A-Cube",
+        summary: "Live-ops-driven coloring experience where I bridged VFX craft with storefront and release operations.",
+        rolesBlurb: "I combined creative VFX output with platform operations and release logistics.",
+        roles: ["Store & Live-Ops Manager", "VFX Artist"],
+        software: ["Blender", "Unity", "VFX Graph", "Store Backends (Meta, Pico, Steam)"],
+        platforms: [["Steam", "https://store.steampowered.com/app/3366710/ColorACube/"], ["Meta", "https://www.meta.com/en-gb/experiences/color-a-cube/8774301352666408/"], ["Pico", "https://store-global.picoxr.com/global/detail/1/7573704775435485237"]],
+        trailer: "https://www.youtube.com/watch?v=4Y5qaECeaG0",
+        screenshots: [
+            "assets/color-a-cube-shot-1.png",
+            "assets/color-a-cube-shot-2.png",
+            "assets/color-a-cube-shot-3.png",
+            "assets/color-a-cube-shot-4.png",
+            "assets/color-a-cube-shot-5.png",
+            "assets/color-a-cube-shot-6.png",
+            "assets/color-a-cube-shot-7.png"
+        ]
+    },
+    "trailer-trashers": {
+        title: "Trailer Trashers",
+        summary: "Arcade shooter project balancing level design, 3D content creation, and launch visibility.",
+        rolesBlurb: "I worked across content production, level building, and release-facing responsibilities.",
+        roles: ["3D Artist", "Level Designer", "Press Outreach", "Store Management"],
+        software: ["Blender", "Unity", "Adobe Photoshop"],
+        platforms: [["Nintendo Switch", "https://www.nintendo.com/us/store/products/trailer-trashers-switch/"], ["Steam", "https://store.steampowered.com/agecheck/app/1248140/"]],
+        trailer: "https://www.youtube.com/watch?v=AL5NkUPIupI",
+        screenshots: [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1248140/ss_ad3cd4d494bb622c6291161df9361c34c0c4daee.1920x1080.jpg?t=1667821044",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1248140/ss_db574b07d0d93a2535b9ea744c2c1618984cd3fd.1920x1080.jpg?t=1667821044",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1248140/ss_beeeb22f13d512a0fa86c67da17b7d58a9ec5074.1920x1080.jpg?t=1667821044",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1248140/ss_afa09bb24f8b41c993b73d97029c341f886855e8.1920x1080.jpg?t=1667821044",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1248140/ss_14a7da36eb0fe936a0f0468ba88ca976240b8e8b.1920x1080.jpg?t=1667821044"
+        ]
+    },
+    "rover-wars": {
+        title: "Rover Wars",
+        summary: "Combat-focused sci-fi title where I built readable, playable environments for multi-platform release.",
+        rolesBlurb: "My work centered on level flow, visual readability, and environment execution.",
+        roles: ["Level Designer", "Environment Artist"],
+        software: ["Blender", "Unity", "Lighting & VFX Tooling"],
+        platforms: [["Steam", "https://store.steampowered.com/app/1259130/Rover_Wars/"], ["Nintendo Switch", "https://www.nintendo.com/nl-be/Games/Nintendo-Switch-download-software/Rover-Wars-1753702.html"], ["Xbox", "https://www.xbox.com/nl-BE/games/store/rover-wars-battle-for-mars/9NCNPHD5C555"]],
+        trailer: "https://www.youtube.com/watch?v=YoMzeZo35aU",
+        screenshots: [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1259130/ss_e2eff948a12350865731b9f18a80ad3ae33fde1e.1920x1080.jpg?t=1667820813",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1259130/ss_9ac6befc6fb1f0b8d2bed8b0b5a30370306f8e6f.1920x1080.jpg?t=1667820813",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1259130/ss_2a54b0020b1c1daf1d23b4756fe753d8908801e1.1920x1080.jpg?t=1667820813",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1259130/ss_c60206e2a85590ef23ef4567916dde9adc90b47f.1920x1080.jpg?t=1667820813",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1259130/ss_aeaf295a603a47cc61dfea4aa55285c29c837ea7.1920x1080.jpg?t=1667820813"
+        ]
+    },
+    "dungeon-alchemist": {
+        title: "Dungeon Alchemist",
+        summary: "High-volume support production focused on modular assets and procedural-ready content quality.",
+        rolesBlurb: "I delivered reliable, reusable assets for content-heavy procedural workflows.",
+        roles: ["3D Asset Artist"],
+        software: ["Blender", "Unity", "Asset Pipeline Tools"],
+        platforms: [["Steam", "https://store.steampowered.com/app/1588530/Dungeon_Alchemist/"]],
+        trailer: "https://www.youtube.com/watch?v=zCYPvsaHbHg",
+        screenshots: [
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588530/ss_79d90cfd663bec5bdcec94b10974fbe355d5bfe4.1920x1080.jpg?t=1773744469",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588530/7b6e920d3ac623ab88dffb4318fd64a4e7e0c35b/ss_7b6e920d3ac623ab88dffb4318fd64a4e7e0c35b.1920x1080.jpg?t=1773744469",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588530/31519a7a4f69c5cb8c16e3895a50daa4b08061e5/ss_31519a7a4f69c5cb8c16e3895a50daa4b08061e5.1920x1080.jpg?t=1773744469",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588530/ss_158f3e80b127531ea9545d74d5ee8546492c0c2a.1920x1080.jpg?t=1773744469",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588530/ss_5846336c05fb6b97ca6831911c3b0749a730ce21.1920x1080.jpg?t=1773744469"
+        ]
+    },
+    "silmaco": {
+        title: "Silmaco",
+        summary: "Industrial digital twin experience with strong focus on accuracy, clarity, and practical training transfer.",
+        rolesBlurb: "I handled the end-to-end visual and technical ownership as the sole artist on the project.",
+        roles: ["Sole Artist", "Digital Twin Architect", "Reality Capture Specialist"],
+        software: ["Blender", "Unity", "Reality Capture Workflow", "PBR Pipeline"],
+        platforms: [["Industrial XR (Private)", ""]],
+        trailer: "",
+        screenshots: ["assets/silmaco.png"]
+    },
+    "tectum": {
+        title: "Tectum",
+        summary: "VR roof safety training platform designed for clear UX and confident, repeatable user learning.",
+        rolesBlurb: "I defined the visual and UX direction from the ground up and shipped the full experience.",
+        roles: ["Sole Artist", "UX Designer"],
+        software: ["Blender", "Unity", "Interaction Design Tooling"],
+        platforms: [["Client Deployment (Private)", ""]],
+        trailer: "https://altereyes.com/wp-content/uploads/2025/05/Tectum-1_Optimized_720.mp4",
+        screenshots: ["assets/tectum.png"]
+    },
+    "comfort-energy": {
+        title: "Comfort Energy",
+        summary: "Fuel delivery digital twin for VR training, built for realism, clarity, and hardware-constrained performance.",
+        rolesBlurb: "I led visual and UX ownership, including realistic process translation and optimization.",
+        roles: ["Sole Artist", "UX Designer", "Digital Twin Architect"],
+        software: ["Blender", "Unity", "PBR Workflow", "Quest Optimization Tooling"],
+        platforms: [["Enterprise XR (Private)", ""]],
+        trailer: "https://altereyes.com/wp-content/uploads/2022/04/comfortEnergy_powerpoint.mp4",
+        screenshots: ["assets/comfort-energy.png", "assets/comfort-energy-detail.png"]
+    },
+    "sort-a-smurf": {
+        title: "Sort-A-Smurf",
+        summary: "Educational VR experience blending stylized environments, animation, and playful clarity.",
+        rolesBlurb: "I contributed both visual world-building and animation/VFX craft for the final experience.",
+        roles: ["3D Environment & VFX Artist", "Animator"],
+        software: ["Blender", "Unity", "VFX Tooling", "Animation Pipeline"],
+        platforms: [["VR", "https://www.meta.com/en-gb/experiences/sort-a-smurf/30223714737244493/"], ["Award Winning", "https://xrawards.aixr.org/winners-and-finalists-2025/"]],
+        trailer: "https://scontent-bru2-1.oculuscdn.com/v/t64.7195-25/499293144_747047434602004_7421459418471658568_n.mp4?_nc_cat=106&ccb=1-7&_nc_sid=b20b63&_nc_ohc=L5wp2gGnUc0Q7kNvwFsUXKZ&_nc_oc=Adq8zDoM_3TJqEu0ca_ifmcuxKey7_jNk_nTrBSYzSffCfRIDiv1n1RYmd2PQs6iPTg&_nc_zt=28&_nc_ht=scontent-bru2-1.oculuscdn.com&_nc_gid=tAJdjf5c1fc5nrG-PBYdHw&oh=00_Af1BxFhVc_4PZMXSKf6kuSVjsDYolDPx3jKm7pQzGyzVmg&oe=69F1DBFC",
+        screenshots: [
+            "https://scontent-bru2-1.oculuscdn.com/v/t64.5771-25/499618929_1056999893227466_4857570676748187193_n.webp?stp=dst-webp_s720x720&_nc_cat=100&ccb=1-7&_nc_sid=6e7a0a&_nc_ohc=nla2xwrPX3IQ7kNvwEJUXAB&_nc_oc=Adr2ZE-y6vxi-Fi4mxpXR6W8u9qVnfzhuE9O52XkUaRylal4Njl224BIEFcMA2GHfCw&_nc_zt=3&_nc_ht=scontent-bru2-1.oculuscdn.com&oh=00_Af0_aqydfaxC_Ui3c1dLz6vrZ9c2mxTGcczSnBucFEiZCA&oe=69F1E3BA",
+            "https://scontent-bru2-1.oculuscdn.com/v/t64.5771-25/499617803_1253996065928216_4339825602347901720_n.webp?stp=dst-webp_s720x720&_nc_cat=106&ccb=1-7&_nc_sid=6e7a0a&_nc_ohc=bHkVwfFzL2QQ7kNvwFzbgnG&_nc_oc=AdrIC_Z6Dbwe_HCsLdb4qe3pSrUcgMPsLaf-Qg-2eZeJ9CUTLWmZpMIb_cpyHngNges&_nc_zt=3&_nc_ht=scontent-bru2-1.oculuscdn.com&oh=00_Af1UZV2EHCmZXnz3k_PtP_MXuKb7gLBpi2bASR0OYl98-Q&oe=69F1FA6F",
+            "https://scontent-bru2-1.oculuscdn.com/v/t64.5771-25/499617803_1253996065928216_4339825602347901720_n.webp?stp=dst-webp_s1440x1440&_nc_cat=106&ccb=1-7&_nc_sid=6e7a0a&_nc_ohc=bHkVwfFzL2QQ7kNvwFzbgnG&_nc_oc=AdrIC_Z6Dbwe_HCsLdb4qe3pSrUcgMPsLaf-Qg-2eZeJ9CUTLWmZpMIb_cpyHngNges&_nc_zt=3&_nc_ht=scontent-bru2-1.oculuscdn.com&oh=00_Af34OjZDCnoebVirbipOzzNJmxlySB3h5pX2szqeU6Ec4Q&oe=69F1FA6F"
+        ]
+    }
+};
+
+function youtubeId(urlString) {
+    try {
+        const u = new URL(urlString);
+        const h = u.hostname.toLowerCase();
+        if (h.includes("youtu.be")) return u.pathname.replace("/", "") || null;
+        if (h.includes("youtube.com")) {
+            if (u.pathname.startsWith("/watch")) return u.searchParams.get("v");
+            if (u.pathname.startsWith("/shorts/")) return u.pathname.split("/")[2] || null;
+            if (u.pathname.startsWith("/embed/")) return u.pathname.split("/")[2] || null;
+        }
+    } catch {
+        return null;
+    }
+    return null;
+}
+
+function renderList(el, items) {
+    el.innerHTML = "";
+    items.forEach((it) => {
+        const li = document.createElement("li");
+        li.textContent = it;
+        el.appendChild(li);
+    });
+}
+
+function renderPlatforms(el, items) {
+    el.innerHTML = "";
+    items.forEach(([label, href]) => {
+        if (!href) {
+            const span = document.createElement("span");
+            span.className = "platform-pill is-disabled";
+            span.textContent = label;
+            el.appendChild(span);
+            return;
+        }
+        const a = document.createElement("a");
+        a.className = "platform-pill";
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = label;
+        el.appendChild(a);
+    });
+}
+
+function createSlide(contentEl) {
+    const article = document.createElement("article");
+    article.className = "commercial-slide";
+    const card = document.createElement("div");
+    card.className = "project-card";
+    card.appendChild(contentEl);
+    article.appendChild(card);
+    return article;
+}
+
+function renderMedia(carouselEl, trailer, shots, title, wrapEl) {
+    carouselEl.innerHTML = "";
+    let mediaCount = 0;
+
+    if (trailer) {
+        const id = youtubeId(trailer);
+        if (id) {
+        const iframe = document.createElement("iframe");
+        iframe.className = "detail-trailer";
+        iframe.dataset.embedSrc = `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
+        iframe.title = `${title} trailer`;
+        iframe.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+            carouselEl.appendChild(createSlide(iframe));
+            mediaCount += 1;
+        } else {
+            const video = document.createElement("video");
+            video.className = "detail-trailer";
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = "metadata";
+            video.volume = 0.2;
+            video.src = trailer;
+            carouselEl.appendChild(createSlide(video));
+            mediaCount += 1;
+        }
+    }
+
+    if (Array.isArray(shots) && shots.length) {
+        shots.forEach((src, i) => {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = `${title} screenshot ${i + 1}`;
+            img.className = "detail-shot-image";
+            carouselEl.appendChild(createSlide(img));
+            mediaCount += 1;
+        });
+    }
+
+    if (!mediaCount) {
+        const p = document.createElement("p");
+        p.className = "detail-text";
+        p.textContent = "No media available for this project.";
+        const holder = document.createElement("div");
+        holder.className = "project-content";
+        holder.appendChild(p);
+        carouselEl.appendChild(createSlide(holder));
+        mediaCount = 1;
+    }
+
+    if (wrapEl && mediaCount <= 1) {
+        const arrows = wrapEl.querySelectorAll(".slider-arrow");
+        arrows.forEach((arrow) => { arrow.style.display = "none"; });
+    }
+}
+
+const key = new URLSearchParams(window.location.search).get("project") || "";
+const data = PROJECTS[key];
+
+const titleEl = document.getElementById("pd-title");
+const summaryEl = document.getElementById("pd-summary");
+const heroImgEl = document.getElementById("pd-hero-image");
+const roleBlurbEl = document.getElementById("pd-roles-blurb");
+const rolesEl = document.getElementById("pd-roles");
+const softwareEl = document.getElementById("pd-software");
+const platformsEl = document.getElementById("pd-platforms");
+const mediaWrapEl = document.getElementById("pd-media-wrap");
+const mediaEl = document.getElementById("pd-media-carousel");
+
+if (!data) {
+    titleEl.textContent = "Project not found";
+    summaryEl.textContent = "The selected project could not be loaded.";
+    roleBlurbEl.textContent = "No role information available.";
+    heroImgEl.src = "assets/profile-main.png";
+    renderList(rolesEl, ["No role data"]);
+    renderList(softwareEl, ["No software data"]);
+    renderPlatforms(platformsEl, [["Back to main page", "./index.html#projects"]]);
+    renderMedia(mediaEl, "", ["assets/profile-main.png"], "Project", mediaWrapEl);
+} else {
+    document.title = `${data.title} | Project Details`;
+    titleEl.textContent = data.title;
+    summaryEl.textContent = data.summary;
+    roleBlurbEl.textContent = data.rolesBlurb;
+    heroImgEl.src = data.screenshots[0] || "assets/profile-main.png";
+    heroImgEl.alt = `${data.title} screenshot`;
+    renderList(rolesEl, data.roles);
+    renderList(softwareEl, data.software);
+    renderPlatforms(platformsEl, data.platforms);
+    renderMedia(mediaEl, data.trailer, data.screenshots, data.title, mediaWrapEl);
+}
+</script>
+<script src="./script.js"></script>
+</body>
+</html>
+
