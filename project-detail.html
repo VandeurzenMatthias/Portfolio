@@ -42,9 +42,9 @@
             width: 100%;
             aspect-ratio: 16 / 9;
             object-fit: cover;
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-lg);
+            border-radius: 12px;
+            border: 0;
+            box-shadow: none;
             background: #0a1519;
         }
         .detail-title {
@@ -59,10 +59,10 @@
 
         .detail-section {
             margin-top: 18px;
-            padding: 20px;
-            border-radius: 14px;
-            border: 1px solid var(--border-color);
-            background: rgba(12, 31, 37, 0.56);
+            padding: 0;
+            border-radius: 0;
+            border: 0;
+            background: transparent;
         }
         .detail-section h2 {
             text-align: left;
@@ -123,8 +123,99 @@
             margin: 0;
         }
 
+        .tx-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: clamp(14px, 2vw, 24px);
+        }
+        .tx-showcase-card {
+            cursor: pointer;
+        }
+        .tx-showcase-card .project-card {
+            height: 100%;
+            border-radius: 14px;
+        }
+        .tx-showcase-card .project-image {
+            aspect-ratio: 16 / 10;
+        }
+        .tx-showcase-card .project-content {
+            padding: 14px 16px;
+        }
+        .tx-showcase-card h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+        .tx-showcase-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #0a1519;
+            transition: transform 0.3s ease;
+        }
+        .tx-showcase-card:hover .tx-showcase-thumb {
+            transform: scale(1.03);
+        }
+        .tx-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 3400;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 11, 14, 0.82);
+            backdrop-filter: blur(3px);
+        }
+        .tx-lightbox.is-open {
+            display: flex;
+        }
+        .tx-lightbox-inner {
+            position: relative;
+            width: min(1180px, 94vw);
+        }
+        .tx-lightbox-image {
+            width: 100%;
+            max-height: 86vh;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #05080a;
+            border: 0;
+        }
+        .tx-lightbox-close,
+        .tx-lightbox-arrow {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(252, 170, 214, 0.56);
+            border-radius: 999px;
+            background: rgba(9, 24, 30, 0.82);
+            color: #ffe8f7;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tx-lightbox-close {
+            top: -14px;
+            right: -14px;
+            font-size: 1.2rem;
+        }
+        .tx-lightbox-arrow {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .tx-lightbox-arrow.prev { left: -18px; }
+        .tx-lightbox-arrow.next { right: -18px; }
+        .tx-lightbox-arrow:hover,
+        .tx-lightbox-close:hover {
+            border-color: rgba(252, 170, 214, 0.92);
+            background: rgba(252, 170, 214, 0.24);
+        }
+
         @media (max-width: 920px) {
             .detail-hero { grid-template-columns: 1fr; }
+            .tx-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 768px) {
             .detail-back {
@@ -140,6 +231,13 @@
             .detail-section .commercial-slide {
                 width: min(760px, 82vw);
             }
+            .tx-showcase-grid { grid-template-columns: 1fr; }
+            .tx-lightbox-close {
+                top: 8px;
+                right: 8px;
+            }
+            .tx-lightbox-arrow.prev { left: 8px; }
+            .tx-lightbox-arrow.next { right: 8px; }
         }
     </style>
 </head>
@@ -172,7 +270,7 @@
             <div id="pd-platforms" class="detail-platforms"></div>
         </section>
 
-        <section class="detail-section">
+        <section class="detail-section" id="pd-media-section">
             <h2>Video's & Screenshots</h2>
             <div class="commercial-carousel-wrap" id="pd-media-wrap">
                 <button class="slider-arrow slider-arrow-prev" type="button" aria-label="Previous media">&#10094;</button>
@@ -180,8 +278,22 @@
                 <button class="slider-arrow slider-arrow-next" type="button" aria-label="Next media">&#10095;</button>
             </div>
         </section>
+
+        <section class="detail-section" id="tx-showcase-section" hidden>
+            <h2>Project Showcases</h2>
+            <div class="tx-showcase-grid" id="tx-showcase-grid"></div>
+        </section>
     </div>
 </main>
+
+<div class="tx-lightbox" id="tx-lightbox" aria-hidden="true">
+    <div class="tx-lightbox-inner">
+        <button class="tx-lightbox-close" id="tx-lightbox-close" type="button" aria-label="Close gallery">&times;</button>
+        <button class="tx-lightbox-arrow prev" id="tx-lightbox-prev" type="button" aria-label="Previous image">&#10094;</button>
+        <img class="tx-lightbox-image" id="tx-lightbox-image" alt="Showcase image">
+        <button class="tx-lightbox-arrow next" id="tx-lightbox-next" type="button" aria-label="Next image">&#10095;</button>
+    </div>
+</div>
 
 <script>
 const PROJECTS = {
@@ -203,8 +315,8 @@ const PROJECTS = {
     },
     "text-express": {
         title: "Text Express",
-        summary: "Stylized word-adventure production where I delivered handpainted visual assets and world content.",
-        rolesBlurb: "My contribution focused on visual style execution and asset quality.",
+        summary: "I was a support artist focussed on delivering high quality, hand-painted assets for the mobile game Text-Express.",
+        rolesBlurb: "All models are made with only a diffuse map, no lighting data is applied on these models. I worked closely with their art director to match the visual identity of the game.",
         roles: ["3D Handpaint Artist"],
         software: ["Blender", "Unity", "Adobe Photoshop"],
         platforms: [["Apple App Store", "https://apps.apple.com/us/app/text-express-word-adventure/id1507173665"], ["Google Play", "https://play.google.com/store/apps/details?id=com.gamehouse.tx&hl=en"]],
@@ -449,6 +561,144 @@ function renderMedia(carouselEl, trailer, shots, title, wrapEl) {
     }
 }
 
+const TEXT_EXPRESS_SHOWCASES = [
+    {
+        name: "Twins kitchen Variation",
+        images: ["assets/text-express/P1_0.png", "assets/text-express/P1_1.png", "assets/text-express/P1_2.png"]
+    },
+    {
+        name: "Animal Wagon",
+        images: ["assets/text-express/p2_0.png", "assets/text-express/p2_1.png", "assets/text-express/p2_2.png"]
+    },
+    {
+        name: "Eleonors Wagon Variant",
+        images: ["assets/text-express/P3_0.png", "assets/text-express/P3_1.png", "assets/text-express/P3_2.png"]
+    },
+    {
+        name: "Twins Kitchen",
+        images: ["assets/text-express/P4_0.png", "assets/text-express/P4_1.png", "assets/text-express/P4_2.png"]
+    },
+    {
+        name: "Eleonors Wagon Variant",
+        images: ["assets/text-express/P5_0.png", "assets/text-express/P5_1.png", "assets/text-express/P5_2.png"]
+    },
+    {
+        name: "Twins Kitchen Variant",
+        images: ["assets/text-express/P6_2.png"]
+    },
+    {
+        name: "Batwing Locomotive",
+        images: ["assets/text-express/P7_0.png", "assets/text-express/P7_1.png"]
+    },
+    {
+        name: "Glamourella Locomotive",
+        images: ["assets/text-express/P8_0.png", "assets/text-express/P8_1.png"]
+    }
+];
+
+function initTextExpressShowcase(projectKey) {
+    if (projectKey !== "text-express") {
+        return;
+    }
+
+    const section = document.getElementById("tx-showcase-section");
+    const grid = document.getElementById("tx-showcase-grid");
+    const lightbox = document.getElementById("tx-lightbox");
+    const lightboxImg = document.getElementById("tx-lightbox-image");
+    const lightboxPrev = document.getElementById("tx-lightbox-prev");
+    const lightboxNext = document.getElementById("tx-lightbox-next");
+    const lightboxClose = document.getElementById("tx-lightbox-close");
+
+    if (!section || !grid || !lightbox || !lightboxImg || !lightboxPrev || !lightboxNext || !lightboxClose) {
+        return;
+    }
+
+    section.hidden = false;
+    grid.innerHTML = "";
+
+    const showcases = TEXT_EXPRESS_SHOWCASES.filter((entry) => Array.isArray(entry.images) && entry.images.length);
+    let activeSet = null;
+    let activeIndex = 0;
+
+    const preloadAll = [];
+    showcases.forEach((entry) => {
+        entry.images.forEach((src) => preloadAll.push(src));
+    });
+    preloadAll.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+    });
+
+    const openLightbox = (entry, startIndex) => {
+        activeSet = entry;
+        activeIndex = startIndex;
+        lightboxImg.src = entry.images[activeIndex];
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    };
+
+    const closeLightbox = () => {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    };
+
+    const shiftLightbox = (step) => {
+        if (!activeSet || !activeSet.images.length) return;
+        activeIndex = (activeIndex + step + activeSet.images.length) % activeSet.images.length;
+        lightboxImg.src = activeSet.images[activeIndex];
+    };
+
+    showcases.forEach((entry) => {
+        const card = document.createElement("article");
+        card.className = "tx-showcase-card";
+
+        const cardInner = document.createElement("div");
+        cardInner.className = "project-card";
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "project-image";
+        const thumb = document.createElement("img");
+        thumb.className = "tx-showcase-thumb";
+        thumb.alt = `${entry.name} preview`;
+        const primary = entry.images.find((src) => /_[0]\.png$/i.test(src)) || entry.images[0];
+        thumb.src = primary;
+        imageWrap.appendChild(thumb);
+
+        const content = document.createElement("div");
+        content.className = "project-content";
+        const title = document.createElement("h3");
+        title.textContent = entry.name;
+        content.appendChild(title);
+
+        cardInner.appendChild(imageWrap);
+        cardInner.appendChild(content);
+        card.appendChild(cardInner);
+
+        card.addEventListener("click", () => {
+            openLightbox(entry, 0);
+        });
+
+        grid.appendChild(card);
+    });
+
+    lightboxPrev.addEventListener("click", () => shiftLightbox(-1));
+    lightboxNext.addEventListener("click", () => shiftLightbox(1));
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+    document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") shiftLightbox(-1);
+        if (e.key === "ArrowRight") shiftLightbox(1);
+    });
+
+}
+
 const key = new URLSearchParams(window.location.search).get("project") || "";
 const data = PROJECTS[key];
 
@@ -459,6 +709,7 @@ const roleBlurbEl = document.getElementById("pd-roles-blurb");
 const rolesEl = document.getElementById("pd-roles");
 const softwareEl = document.getElementById("pd-software");
 const platformsEl = document.getElementById("pd-platforms");
+const mediaSectionEl = document.getElementById("pd-media-section");
 const mediaWrapEl = document.getElementById("pd-media-wrap");
 const mediaEl = document.getElementById("pd-media-carousel");
 
@@ -481,10 +732,17 @@ if (!data) {
     renderList(rolesEl, data.roles);
     renderList(softwareEl, data.software);
     renderPlatforms(platformsEl, data.platforms);
-    renderMedia(mediaEl, data.trailer, data.screenshots, data.title, mediaWrapEl);
+    if (key === "text-express") {
+        if (mediaSectionEl) {
+            mediaSectionEl.hidden = true;
+        }
+    } else {
+        renderMedia(mediaEl, data.trailer, data.screenshots, data.title, mediaWrapEl);
+    }
 }
+
+initTextExpressShowcase(key);
 </script>
 <script src="./script.js"></script>
 </body>
 </html>
-

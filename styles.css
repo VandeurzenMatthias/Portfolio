@@ -306,6 +306,7 @@ header .header-flex {
 #about .container {
     position: relative;
     z-index: 1;
+    max-width: 1200px;
 }
 
 .hero-container {
@@ -514,6 +515,18 @@ header .header-flex {
     max-width: 720px;
     margin: -14px 0 0;
     text-align: left;
+}
+
+@media (min-width: 1600px) {
+    #about .container {
+        max-width: 1280px;
+    }
+}
+
+@media (min-width: 2200px) {
+    #about .container {
+        max-width: 1360px;
+    }
 }
 
 .landing-description .hero-subtitle {
@@ -1603,11 +1616,31 @@ footer {
 }
 
 @media (max-width: 768px) {
+    header .header-flex {
+        padding-left: 8px;
+        align-items: flex-start;
+        min-height: 88px;
+    }
     .top-intro {
         font-size: clamp(0.9rem, 3.2vw, 1.04rem);
+        padding-left: 6px;
+        line-height: 1.18;
+        min-height: calc(1.18em + 2.36em);
+        display: grid;
+        grid-template-rows: auto 1fr;
+        align-content: start;
     }
     .top-intro-lead {
         font-size: 0.96em;
+        line-height: 1.18;
+    }
+    .top-intro-rotating {
+        line-height: 1.18;
+        min-height: 2.36em;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
     }
     .nav-toggle { display: block; }
     .top-nav {

@@ -129,7 +129,7 @@ function startMorphingTitle() {
 
 function initProfileRotator() {
     const profileImage = document.getElementById('profile-rotator');
-    const frames = ['assets/profile-00.png', 'assets/profile-01.png'];
+    const frames = ['assets/profile-00.png'];
 
     if (!profileImage || frames.length < 1) {
         return;
@@ -140,40 +140,7 @@ function initProfileRotator() {
         preload.src = src;
     });
 
-    let currentFrame = 0;
-    let rotateTimer = null;
-    let isTransitioning = false;
-    profileImage.src = frames[currentFrame];
-
-    const queueNextAutoRotate = () => {
-        if (rotateTimer) {
-            window.clearTimeout(rotateTimer);
-        }
-        rotateTimer = window.setTimeout(() => {
-            advanceFrame();
-        }, 10000);
-    };
-
-    const advanceFrame = () => {
-        if (isTransitioning) {
-            return;
-        }
-        isTransitioning = true;
-        const nextFrame = (currentFrame + 1) % frames.length;
-        profileImage.classList.remove('profile-morph-in');
-        profileImage.classList.add('profile-morph-out');
-
-        window.setTimeout(() => {
-            profileImage.src = frames[nextFrame];
-            profileImage.classList.remove('profile-morph-out');
-            profileImage.classList.add('profile-morph-in');
-            currentFrame = nextFrame;
-            isTransitioning = false;
-            queueNextAutoRotate();
-        }, 220);
-    };
-
-    queueNextAutoRotate();
+    profileImage.src = frames[0];
 }
 
 function initInteractiveDotField() {
