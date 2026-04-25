@@ -10,12 +10,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d85d0c42-b13c-4845-a49a-e610977b8f24" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/project-detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/project-detail.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/script.js" beforeDir="false" afterPath="$PROJECT_DIR$/script.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/styles.css" afterDir="false" />
-    </list>
+    <list default="true" id="d85d0c42-b13c-4845-a49a-e610977b8f24" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -83,7 +78,7 @@
       <option name="presentableId" value="Default" />
       <updated>1777049384282</updated>
       <workItem from="1777049388283" duration="24312000" />
-      <workItem from="1777081123223" duration="17935000" />
+      <workItem from="1777081123223" duration="18242000" />
     </task>
     <task id="LOCAL-00001" summary="Init live">
       <option name="closed" value="true" />
@@ -101,7 +96,15 @@
       <option name="project" value="LOCAL" />
       <updated>1777131372902</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="added more project details and updated media">
+      <option name="closed" value="true" />
+      <created>1777144375315</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1777144375315</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -124,7 +127,8 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Init live" />
     <MESSAGE value="added projects and changed landing page design" />
-    <option name="LAST_COMMIT_MESSAGE" value="added projects and changed landing page design" />
+    <MESSAGE value="added more project details and updated media" />
+    <option name="LAST_COMMIT_MESSAGE" value="added more project details and updated media" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
