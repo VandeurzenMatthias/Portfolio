@@ -91,7 +91,16 @@ if (contactForm) {
 
 // Morphing title effect
 const typewriterElement = document.getElementById('typewriter');
-const phrases = ['Lead 3D Artist & Art Director', 'Lead Artist', '3D Artist', 'Project Manager', 'Store & Live-Ops Manager'];
+const phrases = [
+    'I am the bridge between your art and your code.',
+    'I am a 3D Artist at heart.',
+    'I have shipped 9+ projects on 6 different platforms.',
+    'I am a surviver of the Nintendo, Meta, Playstation and pico Lotcheck process.',
+    'I am a a Smurf-approved environment builder',
+    'I am your guide from whitebox to the live storefront',
+    'I paint miniatures when the PC is off.',
+    'I am probably at the ice hockey rink right now.'
+];
 let phraseIndex = 0;
 
 function startMorphingTitle() {
@@ -115,10 +124,60 @@ function startMorphingTitle() {
             typewriterElement.classList.add('morph-in');
             phraseIndex = nextIndex;
         }, 180);
-    }, 2600);
+    }, 3600);
+}
+
+function initProfileRotator() {
+    const profileImage = document.getElementById('profile-rotator');
+    const frames = ['assets/profile-00.png', 'assets/profile-01.png'];
+
+    if (!profileImage || frames.length < 1) {
+        return;
+    }
+
+    frames.forEach((src) => {
+        const preload = new Image();
+        preload.src = src;
+    });
+
+    let currentFrame = 0;
+    let rotateTimer = null;
+    let isTransitioning = false;
+    profileImage.src = frames[currentFrame];
+
+    const queueNextAutoRotate = () => {
+        if (rotateTimer) {
+            window.clearTimeout(rotateTimer);
+        }
+        rotateTimer = window.setTimeout(() => {
+            advanceFrame();
+        }, 10000);
+    };
+
+    const advanceFrame = () => {
+        if (isTransitioning) {
+            return;
+        }
+        isTransitioning = true;
+        const nextFrame = (currentFrame + 1) % frames.length;
+        profileImage.classList.remove('profile-morph-in');
+        profileImage.classList.add('profile-morph-out');
+
+        window.setTimeout(() => {
+            profileImage.src = frames[nextFrame];
+            profileImage.classList.remove('profile-morph-out');
+            profileImage.classList.add('profile-morph-in');
+            currentFrame = nextFrame;
+            isTransitioning = false;
+            queueNextAutoRotate();
+        }, 220);
+    };
+
+    queueNextAutoRotate();
 }
 
 function initInteractiveDotField() {
+    const aboutSection = document.getElementById('about');
     const canvas = document.createElement('canvas');
     canvas.id = 'dot-field';
     canvas.setAttribute('aria-hidden', 'true');
@@ -147,6 +206,7 @@ function initInteractiveDotField() {
     const clickPulseStroke = 2;
     const lightColor = [255, 234, 247];
     const tealColor = [122, 232, 222];
+    const heroDarkColor = [36, 82, 96];
 
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let width = 0;
@@ -183,6 +243,8 @@ function initInteractiveDotField() {
 
     function draw(now) {
         const nowMs = typeof now === 'number' ? now : performance.now();
+        const aboutRect = aboutSection ? aboutSection.getBoundingClientRect() : null;
+        const hasHeroInView = aboutRect && aboutRect.bottom > 0 && aboutRect.top < height;
         ctx.clearRect(0, 0, width, height);
 
         for (const point of points) {
@@ -225,7 +287,25 @@ function initInteractiveDotField() {
             }
 
             const color = point.variant ? tealColor : lightColor;
-            ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha})`;
+            let r = color[0];
+            let g = color[1];
+            let b = color[2];
+
+            if (hasHeroInView && aboutRect) {
+                const inHeroBand = py >= aboutRect.top && py <= aboutRect.bottom;
+                if (inHeroBand) {
+                    const heroHeight = Math.max(aboutRect.height, 1);
+                    const progress = (py - aboutRect.top) / heroHeight;
+                    const topEmphasis = Math.max(0, Math.min(1, 1 - progress));
+                    const darkMix = 0.5 * topEmphasis;
+                    alpha += 0.03 * topEmphasis;
+                    r = Math.round(r + (heroDarkColor[0] - r) * darkMix);
+                    g = Math.round(g + (heroDarkColor[1] - g) * darkMix);
+                    b = Math.round(b + (heroDarkColor[2] - b) * darkMix);
+                }
+            }
+
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
             ctx.beginPath();
             ctx.arc(px, py, dotRadius, 0, Math.PI * 2);
             ctx.fill();
@@ -301,6 +381,79 @@ function initInteractiveDotField() {
     window.addEventListener('resize', resize);
     resize();
     requestAnimationFrame(draw);
+}
+
+function initLandingImageEdgeGlow() {
+    const landingImage = document.querySelector('.landing-image');
+    if (!landingImage) {
+        return;
+    }
+
+    const edgeThreshold = 42;
+    let active = false;
+
+    const updateEdgeState = (clientX, clientY) => {
+        const rect = landingImage.getBoundingClientRect();
+        const insideX = clientX >= rect.left && clientX <= rect.right;
+        const insideY = clientY >= rect.top && clientY <= rect.bottom;
+
+        if (!insideX || !insideY) {
+            if (active) {
+                landingImage.classList.remove('is-edge-prox');
+                active = false;
+            }
+            return;
+        }
+
+        const distLeft = clientX - rect.left;
+        const distRight = rect.right - clientX;
+        const distTop = clientY - rect.top;
+        const distBottom = rect.bottom - clientY;
+        const minEdgeDistance = Math.min(distLeft, distRight, distTop, distBottom);
+        const nextActive = minEdgeDistance <= edgeThreshold;
+
+        const localX = clientX - rect.left;
+        const localY = clientY - rect.top;
+        const nearest = {
+            x: localX,
+            y: localY
+        };
+
+        if (minEdgeDistance === distLeft) {
+            nearest.x = 0;
+            nearest.y = Math.max(0, Math.min(rect.height, localY));
+        } else if (minEdgeDistance === distRight) {
+            nearest.x = rect.width;
+            nearest.y = Math.max(0, Math.min(rect.height, localY));
+        } else if (minEdgeDistance === distTop) {
+            nearest.x = Math.max(0, Math.min(rect.width, localX));
+            nearest.y = 0;
+        } else {
+            nearest.x = Math.max(0, Math.min(rect.width, localX));
+            nearest.y = rect.height;
+        }
+
+        const edgeXPct = `${(nearest.x / Math.max(rect.width, 1)) * 100}%`;
+        const edgeYPct = `${(nearest.y / Math.max(rect.height, 1)) * 100}%`;
+        landingImage.style.setProperty('--edge-x', edgeXPct);
+        landingImage.style.setProperty('--edge-y', edgeYPct);
+
+        if (nextActive !== active) {
+            landingImage.classList.toggle('is-edge-prox', nextActive);
+            active = nextActive;
+        }
+    };
+
+    document.addEventListener('mousemove', (e) => {
+        updateEdgeState(e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+        if (active) {
+            landingImage.classList.remove('is-edge-prox');
+            active = false;
+        }
+    });
 }
 
 let openProjectVideo = null;
@@ -459,7 +612,7 @@ function initCommercialSlider() {
         const prevBtn = wrap.querySelector('.slider-arrow-prev');
         const nextBtn = wrap.querySelector('.slider-arrow-next');
 
-        if (!carousel || !slides.length || !prevBtn || !nextBtn) {
+        if (!carousel || !slides.length) {
             return;
         }
 
@@ -603,13 +756,17 @@ function initCommercialSlider() {
             render();
         };
 
-        prevBtn.addEventListener('click', () => {
-            goTo(currentIndex - 1);
-        });
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                goTo(currentIndex - 1);
+            });
+        }
 
-        nextBtn.addEventListener('click', () => {
-            goTo(currentIndex + 1);
-        });
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                goTo(currentIndex + 1);
+            });
+        }
 
         slides.forEach((slide) => {
             slide.addEventListener('click', (e) => {
@@ -649,6 +806,36 @@ function initCommercialSlider() {
                 goTo(currentIndex + 1);
             }
         });
+
+        // Touch swipe support for mobile
+        let touchStartX = 0;
+        let touchStartY = 0;
+        const swipeThreshold = 50;
+
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            
+            const deltaX = touchEndX - touchStartX;
+            const deltaY = touchEndY - touchStartY;
+            
+            // Only trigger if horizontal movement is greater than vertical movement
+            // and exceeds the swipe threshold
+            if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > swipeThreshold) {
+                if (deltaX > 0) {
+                    // Swiped right -> Previous slide
+                    goTo(currentIndex - 1);
+                } else {
+                    // Swiped left -> Next slide
+                    goTo(currentIndex + 1);
+                }
+            }
+        }, { passive: true });
 
         render();
     });
@@ -773,7 +960,9 @@ function initSkillAccordionMobile() {
 // Initialize on load
 document.addEventListener('DOMContentLoaded', () => {
     startMorphingTitle();
+    initProfileRotator();
     initInteractiveDotField();
+    initLandingImageEdgeGlow();
     initProjectVideoOverlay();
     initCommercialSlider();
     initSkillCards();
@@ -888,6 +1077,3 @@ const observerCallback = (entries) => {
 
 const observer = new IntersectionObserver(observerCallback, observerOptions);
 sections.forEach(section => observer.observe(section));
-
-
-

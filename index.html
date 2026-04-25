@@ -7,61 +7,50 @@
     <link rel="icon" type="image/png" href="assets/profile-main.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <header>
     <div class="container header-flex">
-        <a href="#" class="logo">Matthias Vandeurzen</a>
-        <nav id="nav-menu">
+        <div class="top-intro" aria-live="polite">
+            <span class="top-intro-lead">Hi! I'm Matthias Vandeurzen, and...</span>
+            <span class="top-intro-rotating" id="typewriter">I am a 3D Artist at heart. (The core)</span>
+        </div>
+        <div class="nav-toggle-wrapper">
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+        <nav class="top-nav" id="nav-menu" aria-label="Primary navigation">
             <ul>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Work</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#interests">Interests</a></li>
-                <li><a href="#contact" class="nav-contact-btn">Contact</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
-        <div class="nav-toggle-wrapper">
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
-                <span class="hamburger"></span>
-            </button>
-        </div>
     </div>
 </header>
 
 <section id="about">
     <div class="container hero-container">
-        <div class="about-flex">
-            <div class="about-image">
-                <img src="assets/profile-main.png" alt="Matthias Vandeurzen Headshot">
-                <div class="image-overlay"></div>
-            </div>
-            <div class="about-text">
-                <h1 class="hero-title">Matthias Vandeurzen</h1>
-                <p class="hero-subtitle"><span id="typewriter">Lead 3D Artist & Art Director</span></p>
-                <p>I am a <strong>3D Artist at heart</strong> with a Master's in Game Design and a focus on the full asset pipeline. In leadership roles, I specialize in managing creative teams and acting as the technical bridge between art and code to deliver polished experiences on challenging hardware.</p>
-                <p>With a proven track record of shipping titles across <strong>Nintendo Switch, PS VR2, and Meta Quest</strong>, I combine artistic craftsmanship, from hand-painted environments to stylized PBR, with the technical grit needed to optimize pipelines and lead projects through to a successful launch.</p>
-                <div class="about-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">7+</span>
-                        <span class="stat-label">Years Exp</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">9</span>
-                        <span class="stat-label">Projects</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">6</span>
-                        <span class="stat-label">Platforms</span>
-                    </div>
+        <div class="landing-panel">
+            <h1 class="hero-title">High-fidelity art.<span class="hero-title-tail">Hardware-ready performance.</span></h1>
+
+            <div class="landing-content">
+                <div class="about-image landing-image">
+                    <img id="profile-rotator" src="assets/profile-00.png" alt="Matthias Vandeurzen Headshot">
+                    <div class="image-overlay"></div>
                 </div>
-                <div class="hero-actions mt-30">
-                    <a href="#projects" class="btn">View My Work</a>
-                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+
+                <div class="about-text landing-description">
+                    <p class="hero-subtitle">Bridging the gap between creative vision and engine reality.</p>
+                    <p>I am a <strong>3D Artist at heart</strong> with a Master's in Game Design and a focus on the full asset pipeline. In leadership roles, I specialize in managing creative teams and acting as the technical bridge between art and code to deliver polished experiences on challenging hardware.</p>
+                    <p>With a proven track record of shipping titles across <strong>Nintendo Switch, PS VR2, and Meta Quest</strong>, I combine artistic craftsmanship, from hand-painted environments to stylized PBR, with the technical grit needed to optimize pipelines and lead projects through to a successful launch.</p>
                 </div>
             </div>
         </div>
@@ -89,7 +78,7 @@
                                 <a class="platform-pill" href="https://store.playstation.com/nl-be/concept/10009439/" target="_blank" rel="noopener noreferrer">PlayStation VR2</a>
                                 <a class="platform-pill" href="https://store.steampowered.com/agecheck/app/2666530/" target="_blank" rel="noopener noreferrer">SteamVR</a>
                             </div>
-                            <a class="project-more-info" href="project-detail.html?project=big-shots">More info</a>
+                            <a class="project-more-info" href="https://store.steampowered.com/agecheck/app/2666530/" target="_blank" rel="noopener noreferrer">More info</a>
                         </div>
                     </div>
                 </article>
@@ -124,7 +113,7 @@
                                 <a class="platform-pill" href="https://www.meta.com/en-gb/experiences/color-a-cube/8774301352666408/" target="_blank" rel="noopener noreferrer">Meta</a>
                                 <a class="platform-pill" href="https://store-global.picoxr.com/global/detail/1/7573704775435485237" target="_blank" rel="noopener noreferrer">Pico</a>
                             </div>
-                            <a class="project-more-info" href="project-detail.html?project=color-a-cube">More info</a>
+                            <a class="project-more-info" href="https://store.steampowered.com/app/3366710/ColorACube/" target="_blank" rel="noopener noreferrer">More info</a>
                         </div>
                     </div>
                 </article>
@@ -141,7 +130,7 @@
                                 <a class="platform-pill" href="https://www.nintendo.com/us/store/products/trailer-trashers-switch/" target="_blank" rel="noopener noreferrer">Nintendo Switch</a>
                                 <a class="platform-pill" href="https://store.steampowered.com/agecheck/app/1248140/" target="_blank" rel="noopener noreferrer">Steam</a>
                             </div>
-                            <a class="project-more-info" href="project-detail.html?project=trailer-trashers">More info</a>
+                            <a class="project-more-info" href="https://store.steampowered.com/agecheck/app/1248140/" target="_blank" rel="noopener noreferrer">More info</a>
                         </div>
                     </div>
                 </article>
@@ -159,7 +148,7 @@
                                 <a class="platform-pill" href="https://www.nintendo.com/nl-be/Games/Nintendo-Switch-download-software/Rover-Wars-1753702.html" target="_blank" rel="noopener noreferrer">Nintendo Switch</a>
                                 <a class="platform-pill" href="https://www.xbox.com/nl-BE/games/store/rover-wars-battle-for-mars/9NCNPHD5C555" target="_blank" rel="noopener noreferrer">Xbox</a>
                             </div>
-                            <a class="project-more-info" href="project-detail.html?project=rover-wars">More info</a>
+                            <a class="project-more-info" href="https://store.steampowered.com/app/1259130/Rover_Wars/" target="_blank" rel="noopener noreferrer">More info</a>
                         </div>
                     </div>
                 </article>
@@ -175,7 +164,24 @@
                             <div class="project-platforms">
                                 <a class="platform-pill" href="https://store.steampowered.com/app/1588530/Dungeon_Alchemist/" target="_blank" rel="noopener noreferrer">Steam</a>
                             </div>
-                            <a class="project-more-info" href="project-detail.html?project=dungeon-alchemist">More info</a>
+                            <a class="project-more-info" href="https://store.steampowered.com/app/1588530/Dungeon_Alchemist/" target="_blank" rel="noopener noreferrer">More info</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="commercial-slide">
+                    <div class="project-card" data-video-title="Trail of Nanook Trailer" data-video-src="https://video.akamai.steamstatic.com/store_trailers/256781187/movie_max.mp4">
+                        <div class="project-image">
+                            <img src="assets/trail-of-nanook-1.png" alt="Trail of Nanook">
+                        </div>
+                        <div class="project-content">
+                            <h3>Trail of Nanook</h3>
+                            <span class="project-role">Level Designer & Prop Artist</span>
+                            <p>Arctic survival-inspired experience focused on immersive spaces and environmental storytelling. Included here as an <strong>honorable mention</strong>.</p>
+                            <div class="project-platforms">
+                                <a class="platform-pill" href="https://store.steampowered.com/app/1289180/Trail_of_Nanook/" target="_blank" rel="noopener noreferrer">Steam</a>
+                                <span class="platform-pill is-disabled">Honorable Mention</span>
+                            </div>
+                            <a class="project-more-info" href="https://store.steampowered.com/app/1289180/Trail_of_Nanook/" target="_blank" rel="noopener noreferrer">More info</a>
                         </div>
                     </div>
                 </article>
@@ -199,7 +205,6 @@
                             <div class="project-platforms">
                                 <span class="platform-pill is-disabled">Industrial XR (Private)</span>
                             </div>
-                            <a class="project-more-info" href="project-detail.html?project=silmaco">More info</a>
                         </div>
                     </div>
                 </article>
@@ -215,7 +220,7 @@
                             <div class="project-platforms">
                                 <span class="platform-pill is-disabled">Client Deployment (Private)</span>
                             </div>
-                            <a class="project-more-info" href="project-detail.html?project=tectum">More info</a>
+                            <a class="project-more-info" href="https://altereyes.com/case/tectum/" target="_blank" rel="noopener noreferrer">More info</a>
                         </div>
                     </div>
                 </article>
@@ -231,7 +236,7 @@
                             <div class="project-platforms">
                                 <span class="platform-pill is-disabled">Enterprise XR (Private)</span>
                             </div>
-                            <a class="project-more-info" href="project-detail.html?project=comfort-energy">More info</a>
+                            <a class="project-more-info" href="https://altereyes.com/case/fuel-delivery-training/" target="_blank" rel="noopener noreferrer">More info</a>
                         </div>
                     </div>
                 </article>
@@ -248,7 +253,7 @@
                                 <a class="platform-pill" href="https://www.meta.com/en-gb/experiences/sort-a-smurf/30223714737244493/" target="_blank" rel="noopener noreferrer">VR</a>
                                 <a class="platform-pill" href="https://xrawards.aixr.org/winners-and-finalists-2025/" target="_blank" rel="noopener noreferrer">Award Winning</a>
                             </div>
-                            <a class="project-more-info" href="project-detail.html?project=sort-a-smurf">More info</a>
+                            <a class="project-more-info" href="https://altereyes.com/case/sort-a-smurf/" target="_blank" rel="noopener noreferrer">More info</a>
                         </div>
                     </div>
                 </article>
@@ -389,31 +394,15 @@
             <div class="contact-info">
                 <div class="contact-methods">
                     <div class="contact-method">
-                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <a class="contact-icon" href="mailto:Matthias.vdzn@gmail.com" aria-label="Send email to Matthias Vandeurzen"><i class="fas fa-envelope"></i></a>
                         <a href="mailto:Matthias.vdzn@gmail.com">Matthias.vdzn@gmail.com</a>
                     </div>
                     <div class="contact-method">
-                        <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                        <a class="contact-icon" href="https://www.linkedin.com/in/matthias-vandeurzen-a3bb63160/" target="_blank" rel="noopener noreferrer" aria-label="Open Matthias Vandeurzen LinkedIn profile"><i class="fab fa-linkedin"></i></a>
                         <a href="https://www.linkedin.com/in/matthias-vandeurzen-a3bb63160/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
                     </div>
                 </div>
             </div>
-            <form id="contact-form" action="mailto:matthias.vdzn@gmail.com" method="POST" enctype="text/plain">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="_replyto" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                </div>
-                <button type="submit" class="btn">Send Message</button>
-                <div id="form-status" class="form-status"></div>
-            </form>
         </div>
     </div>
 </section>
@@ -427,9 +416,3 @@
 <script src="./script.js"></script>
 </body>
 </html>
-
-
-
-
-
-
