@@ -213,7 +213,7 @@ header .header-flex {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     padding: 15px 0;
 }
 
@@ -231,11 +231,12 @@ header .header-flex {
     min-width: 0;
     display: block;
     color: var(--nav-text);
-    font-size: clamp(1.12rem, 2.1vw, 1.36rem);
+    font-size: 1.18rem;
     white-space: normal;
-    overflow: visible;
-    line-height: 1.2;
-    flex: 1 1 auto;
+    overflow: hidden;
+    line-height: 1.22;
+    flex: 1 1 360px;
+    overflow-wrap: anywhere;
 }
 
 .top-intro-lead {
@@ -246,9 +247,12 @@ header .header-flex {
 }
 
 .top-intro-rotating {
-    display: block;
+    display: -webkit-box;
     color: rgba(235, 245, 243, 0.95);
     font-weight: 600;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
 }
 
 .top-nav {
@@ -260,14 +264,14 @@ header .header-flex {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     list-style: none;
 }
 
 .top-nav ul li a {
     color: var(--nav-text);
     font-weight: 450;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     position: relative;
 }
 
@@ -276,24 +280,24 @@ header .header-flex {
 }
 
 .nav-contact-btn {
-    background: var(--primary-color);
-    color: white !important;
+    background: var(--secondary-color);
+    color: #17262d !important;
     padding: 8px 20px;
     border-radius: 6px;
 }
 
 .nav-contact-btn:hover {
-    background: var(--primary-hover);
+    background: color-mix(in srgb, var(--secondary-color) 82%, white 18%);
     transform: translateY(-1px);
 }
 
 /* Hero/About Section Combined */
 #about {
-    min-height: 100vh;
-    padding-top: 108px;
-    padding-bottom: 72px;
+    min-height: 100svh;
+    padding-top: 92px;
+    padding-bottom: 32px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     background: linear-gradient(
         180deg,
         rgba(110, 169, 157, 0.8) 0%,
@@ -317,41 +321,45 @@ header .header-flex {
     margin: 0 auto;
     border: none;
     border-radius: 0;
-    padding: clamp(28px, 4vw, 52px);
+    padding: clamp(16px, 2.2vw, 28px) clamp(20px, 3vw, 36px);
     background: none;
     box-shadow: none;
+    width: 100%;
 }
 
 .landing-content {
     display: grid;
-    grid-template-columns: minmax(280px, 430px) minmax(320px, 1fr);
-    gap: clamp(28px, 4.5vw, 68px);
+    grid-template-columns: minmax(0, 330px) minmax(0, 560px);
+    gap: clamp(18px, 2.5vw, 34px);
     align-items: center;
-    margin-top: 8px;
+    justify-content: center;
+    margin-top: 16px;
 }
 
 .hero-title {
-    font-size: clamp(2rem, 6.1vw, 4.35rem);
-    line-height: 0.92;
+    font-size: clamp(2.55rem, 3.9vw, 3.7rem);
+    line-height: 0.98;
     font-weight: 800;
-    margin-bottom: 0.78rem;
+    margin: 0 auto 0.9rem;
     color: #f8fbfb;
     text-transform: none;
-    letter-spacing: -0.04em;
+    letter-spacing: 0;
     text-wrap: balance;
     text-shadow: 0 16px 30px rgba(8, 25, 33, 0.42), 0 6px 14px rgba(8, 25, 33, 0.28);
     position: relative;
     z-index: 3;
     width: 100%;
+    max-width: 1120px;
+    overflow-wrap: normal;
 }
 
 .hero-subtitle {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.5rem, 3.2vw, 2.65rem);
+    font-size: clamp(1.7rem, 2.3vw, 2.2rem);
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1.06;
     color: rgba(235, 245, 243, 0.94);
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
     max-width: 100%;
     text-wrap: pretty;
     position: relative;
@@ -363,7 +371,7 @@ header .header-flex {
 
 .hero-title-tail {
     display: block;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .hero-warp {
@@ -379,7 +387,10 @@ header .header-flex {
 }
 
 #typewriter {
-    display: inline-block;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
     transform-origin: left center;
     will-change: transform, filter, opacity;
 }
@@ -437,17 +448,17 @@ header .header-flex {
 }
 
 .about-text p {
-    font-size: 1.125rem;
-    margin-bottom: 1.5rem;
+    font-size: clamp(1rem, 1.3vw, 1.08rem);
+    margin-bottom: 0.85rem;
     color: color-mix(in srgb, var(--text-color) 88%, #122726 12%);
-    line-height: 1.72;
+    line-height: 1.58;
 }
 
 .landing-image {
-    width: min(430px, 100%);
+    width: min(330px, 100%);
     aspect-ratio: 3 / 4;
-    margin: 8px 0 0;
-    border-radius: 120px;
+    margin: 0;
+    border-radius: 104px;
     position: relative;
     z-index: 2;
     border: 2px solid transparent;
@@ -456,6 +467,7 @@ header .header-flex {
     transform: rotate(-5deg);
     transform-origin: center center;
     transition: transform 0.25s ease;
+    justify-self: center;
 }
 
 .landing-image::after {
@@ -512,28 +524,36 @@ header .header-flex {
 }
 
 .landing-description {
-    max-width: 720px;
-    margin: -14px 0 0;
+    max-width: 560px;
+    min-width: 0;
+    margin: 0;
     text-align: left;
+    overflow-wrap: break-word;
+}
+
+.about-stats.landing-stats {
+    margin-top: 1.2rem;
+    margin-bottom: 0;
+    max-width: 100%;
 }
 
 @media (min-width: 1600px) {
-    #about .container {
-        max-width: 1280px;
+    .container {
+        max-width: 1320px;
     }
 }
 
 @media (min-width: 2200px) {
-    #about .container {
-        max-width: 1360px;
+    .container {
+        max-width: 1440px;
     }
 }
 
 .landing-description .hero-subtitle {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.5rem, 3.2vw, 2.65rem);
+    font-size: clamp(1.7rem, 2.3vw, 2.2rem);
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1.06;
     color: rgba(235, 245, 243, 0.94);
     text-shadow: 0 8px 18px rgba(8, 25, 33, 0.42), 0 3px 8px rgba(8, 25, 33, 0.3);
 }
@@ -551,7 +571,7 @@ header .header-flex {
 
 .stat-item {
     background: var(--card-bg);
-    padding: 20px;
+    padding: 16px;
     border-radius: 14px;
     text-align: center;
     box-shadow: var(--shadow-md);
@@ -561,7 +581,7 @@ header .header-flex {
 
 .stat-number {
     display: block;
-    font-size: 2rem;
+    font-size: 1.8rem;
     font-weight: 800;
     color: var(--primary-color);
     font-family: 'Montserrat', sans-serif;
@@ -1535,11 +1555,16 @@ footer {
         padding-top: 100px;
         min-height: auto;
     }
-    .hero-title { font-size: clamp(2rem, 6.4vw, 3.9rem); }
-    .hero-subtitle { font-size: clamp(1.4rem, 3.2vw, 2.2rem); }
-    .landing-panel { padding: clamp(22px, 3.5vw, 36px); }
-    .landing-image { width: min(380px, 100%); border-radius: 96px; }
-    .landing-content { grid-template-columns: minmax(250px, 360px) minmax(300px, 1fr); gap: 32px; }
+    .top-intro { font-size: 1rem; }
+    .top-nav ul { gap: 10px; }
+    .top-nav ul li a { font-size: 0.82rem; }
+    .hero-title { font-size: 3rem; }
+    .hero-subtitle,
+    .landing-description .hero-subtitle { font-size: 1.85rem; }
+    .landing-panel { padding: clamp(18px, 2.8vw, 28px) clamp(18px, 3vw, 28px); }
+    .landing-image { width: min(300px, 100%); border-radius: 88px; }
+    .landing-content { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; margin-top: 14px; }
+    .about-stats.landing-stats { grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .contact-grid { grid-template-columns: 1fr; gap: 60px; text-align: center; }
     .skills-container {
         display: grid;
@@ -1615,20 +1640,20 @@ footer {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
     header .header-flex {
-        padding-left: 8px;
-        align-items: flex-start;
-        min-height: 88px;
+        padding: 10px 0;
+        align-items: center;
+        min-height: 60px;
     }
     .top-intro {
-        font-size: clamp(0.9rem, 3.2vw, 1.04rem);
-        padding-left: 6px;
+        font-size: 0.98rem;
+        padding-left: 0;
         line-height: 1.18;
-        min-height: calc(1.18em + 2.36em);
-        display: grid;
-        grid-template-rows: auto 1fr;
-        align-content: start;
+        min-height: auto;
+        display: block;
+        white-space: normal;
+        overflow: hidden;
     }
     .top-intro-lead {
         font-size: 0.96em;
@@ -1636,11 +1661,8 @@ footer {
     }
     .top-intro-rotating {
         line-height: 1.18;
-        min-height: 2.36em;
-        display: -webkit-box;
+        min-height: auto;
         -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
     }
     .nav-toggle { display: block; }
     .top-nav {
@@ -1668,43 +1690,47 @@ footer {
         font-weight: 500;
     }
     section { padding: 60px 0; }
-    #about { 
-        padding-top: 96px;
+    section[id] {
+        scroll-margin-top: 84px;
+    }
+    #about {
+        padding-top: 104px;
+        padding-bottom: 32px;
         text-align: center;
     }
-    .hero-title { 
-        font-size: clamp(1.38rem, 6.8vw, 1.9rem);
-        letter-spacing: -0.03em;
-        margin-bottom: 0.55rem;
-        line-height: 1.02;
-        max-width: min(100%, 14ch);
+    .hero-title {
+        font-size: 2.2rem;
+        letter-spacing: 0;
+        margin-bottom: 0.8rem;
+        line-height: 1.1;
+        max-width: min(100%, 20ch);
         margin-left: auto;
         margin-right: auto;
         text-wrap: balance;
-        overflow-wrap: anywhere;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
-        overflow: hidden;
     }
     .hero-title-tail {
         display: block;
         white-space: normal;
     }
-    .hero-subtitle {
-        font-size: clamp(1.25rem, 7.2vw, 1.8rem);
+    .hero-subtitle,
+    .landing-description .hero-subtitle {
+        font-size: 1.7rem;
         line-height: 1.2;
         text-align: center;
-        margin-top: 0.45rem;
+        margin-top: 0.8rem;
     }
     .about-text p { font-size: 1rem; }
     .landing-panel { border-radius: 0; }
     .landing-content {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 26px;
     }
-    
+    .about-stats.landing-stats {
+        margin-top: 1rem;
+        margin-bottom: 0;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
     .hero-actions {
         flex-direction: column;
         width: 100%;
@@ -1725,18 +1751,18 @@ footer {
     }
     .landing-image {
         border-radius: 80px;
-        margin: -12px auto 0;
+        margin: 0 auto;
+        width: min(300px, 86vw);
     }
     .landing-description {
         max-width: 100%;
         text-align: center;
-        margin-top: 8px;
+        margin-top: 4px;
     }
-
     .education-card {
         padding: 25px;
     }
-    
+
     .edu-header {
         flex-direction: column;
         align-items: flex-start;
@@ -1776,7 +1802,7 @@ footer {
     .commercial-slide .project-image {
         height: auto;
     }
-    
+
     .project-content {
         padding: 18px;
     }
@@ -1841,4 +1867,71 @@ footer {
     .project-grid-commercial { grid-template-columns: 1fr; }
     .project-grid-commercial .project-image { height: auto; }
     .stat-number { font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 18px;
+    }
+
+    header .header-flex {
+        gap: 10px;
+    }
+
+    .top-intro {
+        font-size: 0.9rem;
+        flex-basis: 0;
+    }
+
+    .nav-toggle {
+        padding: 8px;
+    }
+
+    #about {
+        padding-top: 106px;
+        padding-bottom: 52px;
+    }
+
+    .landing-panel {
+        padding: 18px 0 0;
+    }
+
+    .about-stats.landing-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 1.78rem;
+        max-width: 18ch;
+    }
+
+    .landing-content {
+        gap: 26px;
+        margin-top: 18px;
+    }
+
+    .landing-image {
+        width: min(250px, 82vw);
+        border-radius: 64px;
+        transform: rotate(-3deg);
+    }
+
+    .landing-image img {
+        transform: rotate(3deg) scale(1.04);
+    }
+
+    .landing-image:hover img {
+        transform: rotate(3deg) scale(1.06);
+    }
+
+    .hero-subtitle,
+    .landing-description .hero-subtitle {
+        font-size: 1.48rem;
+        line-height: 1.18;
+    }
+
+    .about-text p {
+        font-size: 0.96rem;
+        line-height: 1.62;
+    }
 }
